@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0D0B14"/>
+      <stop offset="38%" stop-color="#26162B"/>
+      <stop offset="72%" stop-color="#4A1A14"/>
+      <stop offset="100%" stop-color="#120E14"/>
+    </linearGradient>
+    <radialGradient id="volcanoGlow" cx="63%" cy="22%" r="42%">
+      <stop offset="0%" stop-color="#FFE08A" stop-opacity="0.95"/>
+      <stop offset="22%" stop-color="#FF641C" stop-opacity="0.62"/>
+      <stop offset="65%" stop-color="#9B2314" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#100E14" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lavaStream" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF0A8"/>
+      <stop offset="35%" stop-color="#FFAC43"/>
+      <stop offset="75%" stop-color="#FF641C"/>
+      <stop offset="100%" stop-color="#8A1A0B"/>
+    </linearGradient>
+    <linearGradient id="rockDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#27212E"/>
+      <stop offset="100%" stop-color="#110F16"/>
+    </linearGradient>
+    <linearGradient id="crystalPurple" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#DFB8FF"/>
+      <stop offset="45%" stop-color="#9B5DE5"/>
+      <stop offset="100%" stop-color="#431B75"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Sky & Volcanic Glow -->
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <rect width="1600" height="900" fill="url(#volcanoGlow)"/>
+
+  <!-- Distant Ridge & Erupting Volcano -->
+  <path d="M0 680 L280 500 L540 590 L790 420 L955 210 L1055 210 L1220 430 L1450 510 L1600 440 L1600 900 L0 900 Z" fill="#1B1421"/>
+  <path d="M978 212 C965 290, 995 340, 972 415 C954 475, 1005 535, 990 610" fill="none" stroke="url(#lavaStream)" stroke-width="14" stroke-linecap="round" filter="url(#glow)"/>
+  <path d="M1022 214 C1048 275, 1030 335, 1068 410 C1095 462, 1075 515, 1105 585" fill="none" stroke="url(#lavaStream)" stroke-width="8" stroke-linecap="round" opacity="0.85"/>
+
+  <!-- Crater Flare -->
+  <ellipse cx="1005" cy="206" rx="75" ry="26" fill="#FFAC43" opacity="0.7" filter="url(#glow)"/>
+
+  <!-- Ancient Quarry Viaduct Arches -->
+  <path d="M510 515 L1240 515 L1240 555 L1175 555 L1175 760 L1115 760 L1115 620 A75 75 0 0 0 965 620 L965 760 L905 760 L905 620 A75 75 0 0 0 755 620 L755 760 L695 760 L695 620 A75 75 0 0 0 545 620 L545 760 L510 760 Z" fill="#17141E" stroke="#362C40" stroke-width="2"/>
+
+  <!-- Glowing Furnaces Under Arches -->
+  <ellipse cx="830" cy="675" rx="58" ry="88" fill="#FF641C" opacity="0.48" filter="url(#glow)"/>
+  <ellipse cx="830" cy="695" rx="34" ry="52" fill="#FFCE73" opacity="0.82"/>
+  <ellipse cx="1040" cy="675" rx="54" ry="82" fill="#FF641C" opacity="0.42" filter="url(#glow)"/>
+  <ellipse cx="1040" cy="695" rx="30" ry="48" fill="#FFAC43" opacity="0.75"/>
+
+  <!-- Molten Lava Waterfall & River -->
+  <path d="M815 555 C818 635, 835 700, 825 790" fill="none" stroke="url(#lavaStream)" stroke-width="22" filter="url(#glow)"/>
+  <path d="M0 780 Q400 755 800 785 T1600 775 L1600 900 L0 900 Z" fill="url(#lavaStream)" opacity="0.92"/>
+
+  <!-- Left Tower & Glowing Torches -->
+  <path d="M40 320 L150 320 L165 760 L20 760 Z" fill="#16131C" stroke="#302838" stroke-width="2"/>
+  <rect x="25" y="295" width="140" height="28" rx="4" fill="#231D2B"/>
+  <circle cx="48" cy="285" r="9" fill="#FFAC43" filter="url(#glow)"/>
+  <circle cx="142" cy="285" r="9" fill="#FFAC43" filter="url(#glow)"/>
+
+  <!-- Foreground Obsidian Cavern Framing & Stalactites -->
+  <path d="M0 0 L1600 0 L1600 185 L1460 110 L1320 155 L1180 72 L960 40 L760 75 L540 32 L320 98 L160 65 L0 190 Z" fill="#0E0C12"/>
+  <path d="M0 615 L230 695 L530 790 L690 900 L0 900 Z" fill="url(#rockDark)"/>
+  <path d="M1600 595 L1340 695 L1060 800 L920 900 L1600 900 Z" fill="url(#rockDark)"/>
+
+  <!-- Molten Rock Fissures -->
+  <path d="M160 760 L260 795 L340 835" fill="none" stroke="#FF641C" stroke-width="4" filter="url(#glow)"/>
+  <path d="M1410 740 L1315 790 L1245 845" fill="none" stroke="#FF641C" stroke-width="4" filter="url(#glow)"/>
+
+  <!-- Purple Obsidian Crystal Clusters -->
+  <g filter="url(#glow)">
+    <polygon points="36,895 58,775 84,895" fill="url(#crystalPurple)" stroke="#EAD1FF" stroke-width="1.5"/>
+    <polygon points="75,895 112,735 142,895" fill="url(#crystalPurple)" stroke="#EAD1FF" stroke-width="1.5"/>
+    <polygon points="132,895 156,795 182,895" fill="url(#crystalPurple)" stroke="#EAD1FF" stroke-width="1.5"/>
+
+    <polygon points="1420,895 1450,785 1480,895" fill="url(#crystalPurple)" stroke="#EAD1FF" stroke-width="1.5"/>
+    <polygon points="1470,895 1506,725 1544,895" fill="url(#crystalPurple)" stroke="#EAD1FF" stroke-width="1.5"/>
+    <polygon points="1534,895 1562,790 1588,895" fill="url(#crystalPurple)" stroke="#EAD1FF" stroke-width="1.5"/>
+  </g>
+</svg>

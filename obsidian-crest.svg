@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 380">
+  <defs>
+    <radialGradient id="stoneGrad" cx="50%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#3A3544"/>
+      <stop offset="55%" stop-color="#211D28"/>
+      <stop offset="100%" stop-color="#110F16"/>
+    </radialGradient>
+    <linearGradient id="flameGrad" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#FF3636"/>
+      <stop offset="50%" stop-color="#FF641C"/>
+      <stop offset="100%" stop-color="#FFE082"/>
+    </linearGradient>
+    <filter id="lavaGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Outer Cyan/Violet Energy Halo -->
+  <ellipse cx="260" cy="195" rx="225" ry="155" fill="none" stroke="#9B5DE5" stroke-opacity="0.32" stroke-width="4" filter="url(#lavaGlow)"/>
+  <ellipse cx="260" cy="195" rx="205" ry="140" fill="none" stroke="#38D9FF" stroke-opacity="0.22" stroke-width="2"/>
+
+  <!-- Jagged Obsidian Stone Medallion -->
+  <polygon points="260,18 365,52 452,128 478,218 424,302 332,348 260,368 188,348 96,302 42,218 68,128 155,52"
+           fill="url(#stoneGrad)" stroke="#4C4359" stroke-width="3"/>
+
+  <!-- Molten Lava Fissures -->
+  <g stroke="#FF641C" stroke-width="2.5" fill="none" filter="url(#lavaGlow)" opacity="0.88">
+    <path d="M160 58 L195 102 L170 130"/>
+    <path d="M358 60 L328 98 L352 128"/>
+    <path d="M72 225 L118 242 L138 282"/>
+    <path d="M448 225 L402 242 L382 282"/>
+    <path d="M235 344 L260 364 L285 344"/>
+  </g>
+
+  <!-- Crown Flame Emblem -->
+  <g filter="url(#lavaGlow)">
+    <path d="M260 36 C272 56, 286 68, 282 86 C279 98, 270 105, 260 105 C250 105, 241 98, 238 86 C235 72, 248 60, 252 50 C254 58, 259 60, 262 55 C264 50, 260 42, 260 36 Z"
+          fill="url(#flameGrad)"/>
+    <circle cx="260" cy="86" r="7" fill="#FFF3CC"/>
+  </g>
+</svg>

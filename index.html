@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>OBSIDIAN BELLOWS — Master the Air. Control the Fire.</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/menu.css" />
+  <link rel="stylesheet" href="css/game.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Illustrated Volcanic Quarry Backdrop Image -->
+    <img class="menu-quarry-img" src="assets/images/quarry-backdrop.svg" alt="" aria-hidden="true" />
+    <!-- Global Animated Quarry Particle Canvas (Embers, Smoke, Heat Shimmer) -->
+    <canvas id="menu-bg-canvas" class="bg-canvas" aria-hidden="true"></canvas>
+
+    <!-- ======================== MAIN MENU SCREEN ======================== -->
+    <section id="screen-menu" class="screen screen-menu active" aria-label="Main Menu">
+      <header class="menu-topbar">
+        <div class="best-score-badge" title="Total Best Score Across All Levels">
+          <span class="badge-icon" aria-hidden="true">👑</span>
+          <div class="badge-text">
+            <span class="badge-label">BEST SCORE</span>
+            <strong id="menu-best-score" class="badge-value">0</strong>
+          </div>
+        </div>
+
+        <div class="utility-actions">
+          <button id="btn-menu-audio" class="icon-btn" type="button" title="Toggle Audio" aria-label="Toggle Audio">
+            <span class="icon-audio-on">🔊</span>
+            <span class="icon-audio-off hidden">🔇</span>
+          </button>
+          <button id="btn-menu-fullscreen" class="icon-btn" type="button" title="Toggle Fullscreen" aria-label="Toggle Fullscreen">
+            ⛶
+          </button>
+        </div>
+      </header>
+
+      <div class="menu-stage">
+        <div class="menu-hero">
+          <div class="title-crest">
+            <img class="crest-stone-art" src="assets/images/obsidian-crest.svg" alt="" aria-hidden="true" />
+            <div class="crest-content">
+              <h1 class="game-title">
+                <span class="title-top">OBSIDIAN</span>
+                <span class="title-bottom">BELLOWS</span>
+              </h1>
+              <p class="game-tagline">— Master the Air. Control the Fire. —</p>
+            </div>
+          </div>
+          <img class="hero-bellows-art" src="assets/images/bellows-hero.svg" alt="Mechanical Air Bellows" />
+        </div>
+
+        <nav class="menu-nav" aria-label="Primary Navigation">
+          <button id="btn-play" class="obsidian-btn obsidian-btn--primary" type="button">
+            <span class="btn-glyph" aria-hidden="true">▶</span>
+            <span class="btn-label">PLAY</span>
+          </button>
+          <button id="btn-level-select" class="obsidian-btn" type="button">
+            <span class="btn-glyph" aria-hidden="true">❖</span>
+            <span class="btn-label">LEVEL SELECT</span>
+          </button>
+          <button id="btn-how-to-play" class="obsidian-btn" type="button">
+            <span class="btn-glyph" aria-hidden="true">📖</span>
+            <span class="btn-label">HOW TO PLAY</span>
+          </button>
+          <button id="btn-settings" class="obsidian-btn" type="button">
+            <span class="btn-glyph" aria-hidden="true">⚙</span>
+            <span class="btn-label">SETTINGS</span>
+          </button>
+          <button id="btn-about" class="obsidian-btn" type="button">
+            <span class="btn-glyph" aria-hidden="true">ℹ</span>
+            <span class="btn-label">ABOUT</span>
+          </button>
+        </nav>
+      </div>
+
+      <footer class="menu-footer">
+        <div class="footer-plaque">
+          <span>A 2D Physics Puzzle Game</span>
+          <span class="sep">•</span>
+          <span>Volcanic Glass Quarry</span>
+        </div>
+        <div class="footer-whisper">Keep the Furnace Burning...</div>
+      </footer>
+    </section>
+
+    <!-- ======================== LEVEL SELECT SCREEN ======================== -->
+    <section id="screen-levels" class="screen screen-overlay" aria-label="Level Selection">
+      <div class="panel-container panel-container--wide">
+        <div class="panel-header">
+          <div>
+            <p class="panel-eyebrow">QUARRY NETWORK</p>
+            <h2 class="panel-title">SELECT FURNACE SECTOR</h2>
+          </div>
+          <button id="btn-levels-back" class="obsidian-btn obsidian-btn--sm" type="button">← BACK</button>
+        </div>
+
+        <div id="level-grid" class="level-grid">
+          <!-- Populated dynamically by ui.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== HOW TO PLAY SCREEN ======================== -->
+    <section id="screen-howto" class="screen screen-overlay" aria-label="How To Play">
+      <div class="panel-container">
+        <div class="panel-header">
+          <div>
+            <p class="panel-eyebrow">OPERATOR MANUAL</p>
+            <h2 class="panel-title">HOW TO PLAY</h2>
+          </div>
+          <button id="btn-howto-back" class="obsidian-btn obsidian-btn--sm" type="button">← BACK</button>
+        </div>
+
+        <div class="howto-steps">
+          <article class="howto-card">
+            <span class="step-num">01</span>
+            <h3>Compress &amp; Release Bellows</h3>
+            <p>Press and hold a bellows (or <strong>SPACEBAR</strong>) to compress its chamber and push pressurized air into the pipes. Release to expand and refill air!</p>
+          </article>
+          <article class="howto-card">
+            <span class="step-num">02</span>
+            <h3>Build Air Pressure</h3>
+            <p>Smooth pumping maintains steady heat. Rapid full-stroke pumps generate high <strong>Peak Pressure</strong> bursts needed to crack Obsidian Glass barriers.</p>
+          </article>
+          <article class="howto-card">
+            <span class="step-num">03</span>
+            <h3>Direct Pipeline Flow</h3>
+            <p>Click brass <strong>Diverter Valves</strong> (or press <strong>V</strong>) at pipe junctions to balance airflow between furnaces with different cooling rates.</p>
+          </article>
+          <article class="howto-card">
+            <span class="step-num">04</span>
+            <h3>Stabilize Furnace Heat</h3>
+            <p>Keep every furnace inside its glowing <strong>Safe Range</strong> simultaneously until the stability meter fills—without overheating into meltdown!</p>
+          </article>
+        </div>
+
+        <div class="controls-legend">
+          <h3>CONTROLS</h3>
+          <div class="legend-grid">
+            <div class="legend-item"><kbd>Click / Hold</kbd><span>Compress clicked bellows</span></div>
+            <div class="legend-item"><kbd>Spacebar</kbd><span>Compress active bellows</span></div>
+            <div class="legend-item"><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd><span>Hold specific bellows (multi-bellows)</span></div>
+            <div class="legend-item"><kbd>Click Valve / V</kbd><span>Switch junction airflow split</span></div>
+            <div class="legend-item"><kbd>P / Esc</kbd><span>Pause / Resume game</span></div>
+            <div class="legend-item"><kbd>Touch</kbd><span>Tap &amp; hold bellows or HUD pads</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== SETTINGS SCREEN ======================== -->
+    <section id="screen-settings" class="screen screen-overlay" aria-label="Settings">
+      <div class="panel-container panel-container--narrow">
+        <div class="panel-header">
+          <div>
+            <p class="panel-eyebrow">SYSTEM CONFIGURATION</p>
+            <h2 class="panel-title">SETTINGS</h2>
+          </div>
+          <button id="btn-settings-back" class="obsidian-btn obsidian-btn--sm" type="button">← BACK</button>
+        </div>
+
+        <div class="settings-list">
+          <div class="setting-row">
+            <div class="setting-info">
+              <strong>Sound Effects</strong>
+              <span>Bellows pumps, airflow, glass shatter &amp; alerts</span>
+            </div>
+            <label class="toggle-switch">
+              <input id="setting-sfx-toggle" type="checkbox" checked />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <strong>Volcanic Ambience</strong>
+              <span>Cavern magma rumble and ember crackle</span>
+            </div>
+            <label class="toggle-switch">
+              <input id="setting-ambient-toggle" type="checkbox" checked />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <strong>Master Volume</strong>
+              <span id="setting-volume-value">75%</span>
+            </div>
+            <input id="setting-volume-range" class="obsidian-range" type="range" min="0" max="100" value="75" />
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <strong>Gameplay Hints</strong>
+              <span>Display tactical tips in the bottom HUD</span>
+            </div>
+            <label class="toggle-switch">
+              <input id="setting-hints-toggle" type="checkbox" checked />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <strong>Fullscreen Mode</strong>
+              <span>Expand game viewport across entire display</span>
+            </div>
+            <button id="btn-settings-fullscreen" class="obsidian-btn obsidian-btn--sm" type="button">TOGGLE</button>
+          </div>
+
+          <div class="setting-row setting-row--danger">
+            <div class="setting-info">
+              <strong>Reset Save Progress</strong>
+              <span>Clear unlocked levels and high scores</span>
+            </div>
+            <button id="btn-reset-progress" class="obsidian-btn obsidian-btn--danger obsidian-btn--sm" type="button">RESET DATA</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== ABOUT SCREEN ======================== -->
+    <section id="screen-about" class="screen screen-overlay" aria-label="About Game">
+      <div class="panel-container panel-container--narrow">
+        <div class="panel-header">
+          <div>
+            <p class="panel-eyebrow">CHRONICLES OF THE QUARRY</p>
+            <h2 class="panel-title">ABOUT OBSIDIAN BELLOWS</h2>
+          </div>
+          <button id="btn-about-back" class="obsidian-btn obsidian-btn--sm" type="button">← BACK</button>
+        </div>
+
+        <div class="about-body">
+          <p class="about-lead">
+            Deep inside an ancient volcanic glass quarry, a sprawling network of smelters has begun losing its primordial fire.
+          </p>
+          <p>
+            Operate heavy mechanical bellows, balance airflow across pressurized copper pipelines, shatter solidified obsidian barriers, and endure volcanic surges to reignite the Heart of Obsidian.
+          </p>
+          <div class="about-specs">
+            <div><span>Genre</span><strong>2D Physics-Based Puzzle</strong></div>
+            <div><span>Engine</span><strong>HTML5 Canvas &amp; Vanilla ES6+</strong></div>
+            <div><span>Levels</span><strong>5 Handcrafted Quarry Sectors</strong></div>
+            <div><span>Audio</span><strong>Real-Time Web Audio Synthesis</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== GAMEPLAY SCREEN ======================== -->
+    <section id="screen-game" class="screen screen-game" aria-label="Gameplay">
+      <!-- TOP BAR -->
+      <header class="hud-topbar">
+        <div class="hud-level-info">
+          <span id="hud-level-badge" class="hud-badge">LEVEL 1</span>
+          <h2 id="hud-level-name" class="hud-level-title">THE FIRST IGNITION</h2>
+        </div>
+
+        <div class="hud-center-timer">
+          <div class="timer-box" id="hud-timer-box">
+            <span class="timer-label">TIME LEFT</span>
+            <strong id="hud-timer" class="timer-value">01:30</strong>
+          </div>
+          <div class="stability-box">
+            <span class="stability-label">STABILIZATION</span>
+            <div class="stability-track">
+              <div id="hud-stability-fill" class="stability-fill" style="width: 0%"></div>
+            </div>
+            <strong id="hud-stability-text" class="stability-text">0.0 / 10.0s</strong>
+          </div>
+        </div>
+
+        <div class="hud-actions">
+          <button id="btn-hud-audio" class="icon-btn icon-btn--sm" type="button" title="Toggle Audio" aria-label="Toggle Audio">
+            <span class="icon-audio-on">🔊</span>
+            <span class="icon-audio-off hidden">🔇</span>
+          </button>
+          <button id="btn-hud-fullscreen" class="icon-btn icon-btn--sm" type="button" title="Toggle Fullscreen" aria-label="Toggle Fullscreen">⛶</button>
+          <button id="btn-hud-settings" class="icon-btn icon-btn--sm" type="button" title="Settings" aria-label="Settings">⚙</button>
+          <button id="btn-hud-pause" class="obsidian-btn obsidian-btn--sm" type="button">❚❚ PAUSE</button>
+        </div>
+      </header>
+
+      <!-- MAIN PLAY AREA + SIDE HUD -->
+      <div class="game-workspace">
+        <aside class="hud-side hud-side--left" aria-label="Furnace Telemetry">
+          <div class="hud-panel-head">
+            <h3>FURNACES</h3>
+            <span id="hud-furnace-summary" class="hud-chip">0 / 1 SAFE</span>
+          </div>
+          <div id="hud-furnace-list" class="hud-furnace-list">
+            <!-- Dynamically rendered furnace cards -->
+          </div>
+        </aside>
+
+        <main class="canvas-stage" id="canvas-stage">
+          <canvas id="game-canvas" aria-label="Obsidian Bellows Interactive Quarry"></canvas>
+          <div id="canvas-alert-banner" class="canvas-alert hidden" role="status"></div>
+        </main>
+
+        <aside class="hud-side hud-side--right" aria-label="Bellows Controls">
+          <div class="hud-panel-head">
+            <h3>AIR BELLOWS</h3>
+            <span id="hud-bellows-summary" class="hud-chip">READY</span>
+          </div>
+          <div id="hud-bellows-list" class="hud-bellows-list">
+            <!-- Dynamically rendered interactive bellows pads + gauges -->
+          </div>
+          <div id="hud-valves-section" class="hud-valves-section hidden">
+            <div class="hud-panel-head hud-panel-head--sub">
+              <h4>PIPE VALVES</h4>
+              <span class="hud-chip">KEY: V</span>
+            </div>
+            <div id="hud-valves-list" class="hud-valves-list"></div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- BOTTOM PANEL -->
+      <footer class="hud-bottombar">
+        <div class="hud-objectives">
+          <span class="obj-tag">OBJECTIVES</span>
+          <ul id="hud-objective-list" class="objective-list">
+            <!-- Dynamically updated objectives -->
+          </ul>
+        </div>
+        <div id="hud-hint-box" class="hud-hint">
+          <span class="hint-icon">💡</span>
+          <span id="hud-hint-text">Hold the bellows or SPACEBAR to compress and push hot air into the furnace.</span>
+        </div>
+      </footer>
+
+      <!-- ======================== PAUSE MODAL ======================== -->
+      <div id="modal-pause" class="game-modal hidden" role="dialog" aria-modal="true" aria-label="Game Paused">
+        <div class="modal-card">
+          <p class="panel-eyebrow">QUARRY OPERATIONS HALTED</p>
+          <h2 class="modal-title">PAUSED</h2>
+          <div class="modal-actions">
+            <button id="btn-pause-resume" class="obsidian-btn obsidian-btn--primary" type="button">▶ RESUME</button>
+            <button id="btn-pause-restart" class="obsidian-btn" type="button">↻ RESTART LEVEL</button>
+            <button id="btn-pause-settings" class="obsidian-btn" type="button">⚙ SETTINGS</button>
+            <button id="btn-pause-menu" class="obsidian-btn" type="button">⌂ MAIN MENU</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================== GAME OVER MODAL ======================== -->
+      <div id="modal-gameover" class="game-modal hidden" role="dialog" aria-modal="true" aria-label="Game Over">
+        <div class="modal-card modal-card--danger">
+          <p id="gameover-level-label" class="panel-eyebrow">LEVEL 1</p>
+          <h2 class="modal-title modal-title--danger">THE FIRE HAS FADED</h2>
+          <p id="gameover-reason" class="modal-subtitle">Time ran out before the furnace network stabilized.</p>
+          <div class="result-stats">
+            <div class="stat-item"><span>FINAL SCORE</span><strong id="gameover-score">0</strong></div>
+            <div class="stat-item"><span>STABILITY</span><strong id="gameover-stability">0%</strong></div>
+          </div>
+          <div class="modal-actions">
+            <button id="btn-gameover-retry" class="obsidian-btn obsidian-btn--primary" type="button">↻ RETRY</button>
+            <button id="btn-gameover-levels" class="obsidian-btn" type="button">❖ LEVEL SELECT</button>
+            <button id="btn-gameover-menu" class="obsidian-btn" type="button">⌂ MAIN MENU</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================== VICTORY MODAL ======================== -->
+      <div id="modal-victory" class="game-modal hidden" role="dialog" aria-modal="true" aria-label="Level Complete">
+        <div class="modal-card modal-card--victory">
+          <p id="victory-level-label" class="panel-eyebrow">LEVEL 1 COMPLETE</p>
+          <h2 id="victory-title" class="modal-title modal-title--victory">FURNACE STABILIZED!</h2>
+          <p id="victory-subtitle" class="modal-subtitle hidden"></p>
+          <div id="victory-stars" class="stars-row" aria-label="Stars Earned">★★★</div>
+          <div class="result-stats">
+            <div class="stat-item"><span>COMPLETION TIME</span><strong id="victory-time">00:00</strong></div>
+            <div class="stat-item"><span>FINAL SCORE</span><strong id="victory-score">0</strong></div>
+            <div class="stat-item"><span>TEMP STABILITY</span><strong id="victory-stability">0%</strong></div>
+          </div>
+          <div class="modal-actions">
+            <button id="btn-victory-next" class="obsidian-btn obsidian-btn--primary" type="button">NEXT LEVEL ▶</button>
+            <button id="btn-victory-replay" class="obsidian-btn" type="button">↻ REPLAY</button>
+            <button id="btn-victory-menu" class="obsidian-btn" type="button">⌂ MAIN MENU</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/particles.js"></script>
+  <script defer src="js/bellows.js"></script>
+  <script defer src="js/pipelines.js"></script>
+  <script defer src="js/furnace.js"></script>
+  <script defer src="js/obstacles.js"></script>
+  <script defer src="js/levels.js"></script>
+  <script defer src="js/physics.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/game.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>
